@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Records — Metadata Enhancer{% endblock %}
+
+{% block content %}
+<h2>Browse Records</h2>
+
+<form action="{{ url_for('browse') }}" method="get" role="search" class="search-form">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search by title, subject, creator, or description...">
+    <button type="submit">Search</button>
+</form>
+
+{% if records.items %}
+<div class="record-grid">
+    {% for record in records.items %}
+    <article class="record-card">
+        <a href="{{ url_for('detail', record_id=record.id) }}">
+            <img src="{{ url_for('uploaded_file', filename=record.image_filename) }}"
+                 alt="{{ record.dc_title or record.image_original_name }}"
+                 loading="lazy">
+        </a>
+        <div class="record-card-body">
+            <h4>
+                <a href="{{ url_for('detail', record_id=record.id) }}">
+                    {{ record.dc_title or 'Untitled' }}
+                </a>
+            </h4>
+            {% if record.dc_creator %}
+            <small>{{ record.dc_creator }}</small>
+            {% endif %}
+            {% if record.dc_date %}
+            <small>{{ record.dc_date }}</small>
+            {% endif %}
+        </div>
+    </article>
+    {% endfor %}
+</div>
+
+{% if records.pages > 1 %}
+<nav class="pagination">
+    {% if records.has_prev %}
+    <a href="{{ url_for('browse', q=query, page=records.prev_num) }}" role="button" class="outline">Previous</a>
+    {% endif %}
+    <span>Page {{ records.page }} of {{ records.pages }}</span>
+    {% if records.has_next %}
+    <a href="{{ url_for('browse', q=query, page=records.next_num) }}" role="button" class="outline">Next</a>
+    {% endif %}
+</nav>
+{% endif %}
+
+{% elif query %}
+<p>No records found matching "{{ query }}".</p>
+{% else %}
+<p>No records yet. <a href="{{ url_for('index') }}">Upload an image</a> to get started.</p>
+{% endif %}
+{% endblock %}

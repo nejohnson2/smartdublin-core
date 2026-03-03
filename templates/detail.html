@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ record.dc_title or 'Record Detail' }} — Metadata Enhancer{% endblock %}
+
+{% block content %}
+<h2>{{ record.dc_title or 'Untitled Record' }}</h2>
+
+<div class="detail-layout">
+    <aside class="detail-image">
+        <img src="{{ url_for('uploaded_file', filename=record.image_filename) }}"
+             alt="{{ record.dc_title or record.image_original_name }}">
+        <small>{{ record.image_original_name }}</small>
+    </aside>
+
+    <div class="detail-metadata">
+        <h3>Dublin Core Metadata</h3>
+        <dl>
+            {% for elem in dc_elements %}
+            <dt>{{ elem.label }}</dt>
+            <dd>{{ record[elem.field] or '—' }}</dd>
+            {% endfor %}
+        </dl>
+
+        <hr>
+        <h4>Record Info</h4>
+        <dl>
+            <dt>LLM Provider</dt>
+            <dd>{{ record.llm_provider or '—' }} / {{ record.llm_model or '—' }}</dd>
+            <dt>Created</dt>
+            <dd>{{ record.created_at.strftime('%Y-%m-%d %H:%M UTC') if record.created_at else '—' }}</dd>
+            <dt>Last Updated</dt>
+            <dd>{{ record.updated_at.strftime('%Y-%m-%d %H:%M UTC') if record.updated_at else '—' }}</dd>
+        </dl>
+
+        <div class="detail-actions">
+            <a href="{{ url_for('review', record_id=record.id) }}" role="button">Edit Metadata</a>
+            <form action="{{ url_for('delete', record_id=record.id) }}" method="post" class="inline-form">
+                <button type="submit" class="secondary outline"
+                        onclick="return confirm('Delete this record and its image? This cannot be undone.')">
+                    Delete Record
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Image — Metadata Enhancer{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>Upload an Image</h2>
+        <p>Upload an image to automatically generate Dublin Core metadata using AI.</p>
+    </header>
+
+    <form id="upload-form" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+        <div id="drop-zone" class="drop-zone">
+            <div class="drop-zone-content">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <p>Drag and drop an image here, or click to select</p>
+                <small>Supported formats: PNG, JPG, GIF, TIFF, BMP, WebP</small>
+            </div>
+            <input type="file" id="image-input" name="image" accept="image/*" required>
+        </div>
+
+        <div id="preview-container" class="preview-container" hidden>
+            <img id="image-preview" alt="Preview">
+            <p id="file-info"></p>
+        </div>
+
+        <button type="submit" id="submit-btn" class="submit-btn" disabled>
+            Generate Metadata
+        </button>
+    </form>
+
+    <div id="loading-overlay" class="loading-overlay" hidden>
+        <div class="loading-content">
+            <span aria-busy="true">Analyzing image and generating metadata...</span>
+            <p><small>This may take 15–30 seconds depending on the model.</small></p>
+        </div>
+    </div>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,280 @@
+/* Drop zone */
+.drop-zone {
+    border: 2px dashed var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+    position: relative;
+}
+
+.drop-zone:hover,
+.drop-zone-active {
+    border-color: var(--pico-primary);
+    background-color: var(--pico-primary-focus);
+}
+
+.drop-zone-content svg {
+    color: var(--pico-muted-color);
+    margin-bottom: 1rem;
+}
+
+.drop-zone input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Image preview */
+.preview-container {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.preview-container img {
+    max-height: 300px;
+    max-width: 100%;
+    border-radius: var(--pico-border-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Submit button */
+.submit-btn {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+/* Loading overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.loading-content {
+    background: var(--pico-background-color);
+    padding: 2rem 3rem;
+    border-radius: var(--pico-border-radius);
+    text-align: center;
+}
+
+/* Flash messages */
+.flash-success {
+    background-color: #d4edda;
+    border-left: 4px solid #28a745;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.flash-error {
+    background-color: #f8d7da;
+    border-left: 4px solid #dc3545;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.flash-warning {
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Review page layout */
+.review-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .review-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.review-image {
+    position: sticky;
+    top: 1rem;
+}
+
+.review-image img {
+    width: 100%;
+    border-radius: var(--pico-border-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.review-image small {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--pico-muted-color);
+}
+
+.llm-info {
+    font-style: italic;
+}
+
+.regenerate-form {
+    margin-top: 1rem;
+}
+
+.regenerate-form button {
+    width: 100%;
+}
+
+/* Review form */
+.review-form fieldset {
+    border: none;
+    padding: 0;
+    margin-bottom: 0.5rem;
+}
+
+.review-form label {
+    margin-bottom: 0.25rem;
+}
+
+.review-form label small {
+    display: block;
+    font-weight: normal;
+    color: var(--pico-muted-color);
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.form-actions button,
+.form-actions a {
+    flex: 1;
+    text-align: center;
+}
+
+/* Detail page layout */
+.detail-layout {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detail-image img {
+    width: 100%;
+    border-radius: var(--pico-border-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.detail-image small {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--pico-muted-color);
+}
+
+.detail-metadata dl {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 0.25rem 1rem;
+}
+
+.detail-metadata dt {
+    font-weight: bold;
+    color: var(--pico-muted-color);
+}
+
+.detail-metadata dd {
+    margin: 0;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.inline-form {
+    display: inline;
+}
+
+/* Browse page */
+.search-form {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.search-form input {
+    flex: 1;
+}
+
+.search-form button {
+    width: auto;
+}
+
+.record-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.record-card {
+    margin: 0;
+    overflow: hidden;
+}
+
+.record-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.record-card-body {
+    padding: 0.5rem 1rem 1rem;
+}
+
+.record-card-body h4 {
+    margin-bottom: 0.25rem;
+}
+
+.record-card-body h4 a {
+    text-decoration: none;
+}
+
+.record-card-body small {
+    display: block;
+    color: var(--pico-muted-color);
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+footer {
+    margin-top: 3rem;
+    text-align: center;
+    color: var(--pico-muted-color);
+}
