@@ -3,43 +3,65 @@
 {% block title %}Upload Image — Metadata Enhancer{% endblock %}
 
 {% block content %}
-<article>
-    <header>
-        <h2>Upload an Image</h2>
-        <p>Upload an image to automatically generate Dublin Core metadata using AI.</p>
-    </header>
+<h2>Upload an Image</h2>
 
-    <form id="upload-form" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
-        <div id="drop-zone" class="drop-zone">
-            <div class="drop-zone-content">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                    <polyline points="17 8 12 3 7 8"/>
-                    <line x1="12" y1="3" x2="12" y2="15"/>
-                </svg>
-                <p>Drag and drop an image here, or click to select</p>
-                <small>Supported formats: PNG, JPG, GIF, TIFF, BMP, WebP</small>
-            </div>
-            <input type="file" id="image-input" name="image" accept="image/*" required>
-        </div>
+<div class="upload-layout">
+    <div class="upload-about">
+        <article>
+            <h3>About</h3>
+            <p>Metadata Enhancer uses vision-capable AI models to automatically generate
+            <a href="https://www.dublincore.org/specifications/dublin-core/dces/" target="_blank">Dublin Core</a>
+            metadata for your images. Built for librarians and digital archivists who need to catalog
+            image collections efficiently.</p>
 
-        <div id="preview-container" class="preview-container" hidden>
-            <img id="image-preview" alt="Preview">
-            <p id="file-info"></p>
-        </div>
+            <h3>How It Works</h3>
+            <ol>
+                <li><strong>Upload</strong> an image using the form</li>
+                <li><strong>AI analyzes</strong> the image and generates all 15 Dublin Core metadata fields</li>
+                <li><strong>Review and edit</strong> every field before saving</li>
+                <li><strong>Save</strong> the finalized metadata to your collection</li>
+            </ol>
 
-        <button type="submit" id="submit-btn" class="submit-btn" disabled>
-            Generate Metadata
-        </button>
-    </form>
-
-    <div id="loading-overlay" class="loading-overlay" hidden>
-        <div class="loading-content">
-            <span aria-busy="true">Analyzing image and generating metadata...</span>
-            <p><small>This may take 15–30 seconds depending on the model.</small></p>
-        </div>
+            <h3>Supported Formats</h3>
+            <p>PNG, JPG, JPEG, GIF, TIFF, BMP, and WebP — up to 16 MB per file.</p>
+        </article>
     </div>
-</article>
+
+    <div class="upload-form-panel">
+        <article>
+            <form id="upload-form" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+                <div id="drop-zone" class="drop-zone">
+                    <div class="drop-zone-content">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p>Drag and drop an image here, or click to select</p>
+                        <small>Supported formats: PNG, JPG, GIF, TIFF, BMP, WebP</small>
+                    </div>
+                    <input type="file" id="image-input" name="image" accept="image/*" required>
+                </div>
+
+                <div id="preview-container" class="preview-container" hidden>
+                    <img id="image-preview" alt="Preview">
+                    <p id="file-info"></p>
+                </div>
+
+                <button type="submit" id="submit-btn" class="submit-btn" disabled>
+                    Generate Metadata
+                </button>
+            </form>
+        </article>
+    </div>
+</div>
+
+<div id="loading-overlay" class="loading-overlay" hidden>
+    <div class="loading-content">
+        <span aria-busy="true">Analyzing image and generating metadata...</span>
+        <p><small>This may take 15–30 seconds depending on the model.</small></p>
+    </div>
+</div>
 {% endblock %}
 
 {% block scripts %}

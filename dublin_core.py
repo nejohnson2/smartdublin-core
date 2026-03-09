@@ -144,7 +144,7 @@ Return your response as a JSON object with exactly these 15 keys. For each field
   "title": "A descriptive title for this image",
   "creator": "The entity that created this image (if identifiable), using 'Lastname, Firstname' format",
   "subject": "Keywords or phrases describing the topic; separate multiple subjects with semicolons",
-  "description": "A detailed description of what the image depicts, written in complete sentences",
+  "description": "A detailed description of what the image depicts, written in complete sentences as detailed as possible.",
   "publisher": "The entity that made this image available (if identifiable), otherwise null",
   "contributor": "Other entities that contributed to this image (if identifiable), otherwise null",
   "date": "The date associated with this image in YYYY-MM-DD format if determinable, otherwise your best estimate or null",

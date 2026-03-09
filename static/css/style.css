@@ -1,3 +1,38 @@
+/* Upload page layout */
+.upload-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .upload-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.upload-about article {
+    margin-bottom: 0;
+}
+
+.upload-about h3 {
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.upload-about h3:first-child {
+    margin-top: 0;
+}
+
+.upload-about ol {
+    padding-left: 1.25rem;
+}
+
+.upload-form-panel article {
+    margin-bottom: 0;
+}
+
 /* Drop zone */
 .drop-zone {
     border: 2px dashed var(--pico-muted-border-color);
@@ -136,20 +171,23 @@
 }
 
 /* Review form */
-.review-form fieldset {
-    border: none;
-    padding: 0;
-    margin-bottom: 0.5rem;
+.review-form .field-row {
+    margin-bottom: 0.75rem;
 }
 
 .review-form label {
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.15rem;
 }
 
-.review-form label small {
-    display: block;
+.review-form .field-desc {
     font-weight: normal;
+    font-size: 0.85em;
     color: var(--pico-muted-color);
+}
+
+.review-form input,
+.review-form textarea {
+    margin-bottom: 0;
 }
 
 .form-actions {
@@ -162,6 +200,8 @@
 .form-actions a {
     flex: 1;
     text-align: center;
+    margin-bottom: 0;
+    box-sizing: border-box;
 }
 
 /* Detail page layout */
@@ -211,8 +251,21 @@
     margin-top: 1.5rem;
 }
 
+.detail-actions a[role="button"],
+.detail-actions button {
+    flex: 1;
+    text-align: center;
+    margin-bottom: 0;
+    box-sizing: border-box;
+}
+
 .inline-form {
     display: inline;
+    flex: 1;
+}
+
+.inline-form button {
+    width: 100%;
 }
 
 /* Browse page */

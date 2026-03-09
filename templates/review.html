@@ -16,8 +16,8 @@
         </small>
         {% endif %}
 
-        <form action="{{ url_for('regenerate', record_id=record.id) }}" method="post" class="regenerate-form">
-            <button type="submit" class="secondary outline" onclick="return confirm('Regenerate metadata? This will overwrite current values.')">
+        <form action="{{ url_for('regenerate', record_id=record.id) }}" method="post" class="regenerate-form" id="regenerate-form">
+            <button type="submit" class="secondary outline">
                 Regenerate Metadata
             </button>
         </form>
@@ -25,17 +25,15 @@
 
     <form action="{{ url_for('save', record_id=record.id) }}" method="post" class="review-form">
         {% for elem in dc_elements %}
-        <fieldset>
+        <div class="field-row">
             <label for="{{ elem.field }}">
-                <strong>{{ elem.label }}</strong>
-                <small>{{ elem.description }}</small>
+                <strong>{{ elem.label }}</strong> <span class="field-desc">— {{ elem.description }}</span>
             </label>
-
             {% if elem.input_type == "textarea" %}
             <textarea
                 id="{{ elem.field }}"
                 name="{{ elem.field }}"
-                rows="3"
+                rows="2"
                 placeholder="{{ elem.guidance }}"
             >{{ record[elem.field] or '' }}</textarea>
             {% else %}
@@ -47,7 +45,7 @@
                 placeholder="{{ elem.guidance }}"
             >
             {% endif %}
-        </fieldset>
+        </div>
         {% endfor %}
 
         <div class="form-actions">
@@ -56,4 +54,23 @@
         </div>
     </form>
 </div>
+
+<div id="loading-overlay" class="loading-overlay" hidden>
+    <div class="loading-content">
+        <span aria-busy="true">Regenerating metadata...</span>
+        <p><small>This may take 15–30 seconds depending on the model.</small></p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById("regenerate-form").addEventListener("submit", function (e) {
+    if (!confirm("Regenerate metadata? This will overwrite current values.")) {
+        e.preventDefault();
+        return;
+    }
+    document.getElementById("loading-overlay").hidden = false;
+});
+</script>
 {% endblock %}
